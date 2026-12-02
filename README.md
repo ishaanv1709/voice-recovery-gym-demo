@@ -25,17 +25,7 @@ The command trains a seeded tabular policy, then compares it with eager executio
 
 Each workflow has a direct request, an ambiguous opening, a mid-conversation correction, and a withdrawal. The caller simulator responds to actions. The agent sees an observation with the available options, heard request, verification status, and remaining turns.
 
-```mermaid
-flowchart LR
-    C["Scripted caller"] --> S["Sandbox"]
-    S -->|"observation"| A["Agent policy"]
-    A -->|"typed action"| S
-    S --> G["Write guard"]
-    G -->|"authorized update"| R["Sandbox records"]
-    S --> T["Action receipts"]
-    R --> V["Final-state verifier"]
-    T --> V
-```
+![Voice Recovery Gym workflow showing the caller, sandbox, agent policy, write guard, records, and verifier](docs/images/voicerl.png)
 
 ## What gets measured
 
